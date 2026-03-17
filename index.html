@@ -79,7 +79,7 @@
       pointer-events: none;
     }
 
-    /* Улучшенные лепестки */
+    /* Улучшенные реалистичные лепестки */
     .peony {
       position: absolute;
       left: 50%;
@@ -96,65 +96,154 @@
       left: 50%;
       top: 50%;
       transform-origin: 50% 88%;
-      border-radius: 50% 50% 40% 40% / 30% 30% 70% 70%;
+      border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%;
       background:
-        radial-gradient(circle at 50% 15%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 25%),
-        radial-gradient(circle at 50% 30%, #ffe0ea 0%, #ffb0c8 35%, #f35b93 70%, #b51d57 100%);
+        /* Блик на краю */
+        radial-gradient(ellipse at 50% 10%, rgba(255,255,255,0.7) 0%, transparent 20%),
+        /* Основной градиент с более плавными переходами */
+        linear-gradient(180deg, 
+          #fff0f5 0%, 
+          #ffe0e8 8%, 
+          #ffc0d0 18%, 
+          #ff90b5 35%, 
+          #f55085 60%, 
+          #c02050 85%, 
+          #851035 100%),
+        /* Текстура прожилок */
+        repeating-linear-gradient(90deg,
+          transparent 0px,
+          rgba(180,30,70,0.08) 2px,
+          transparent 4px,
+          transparent 8px);
       box-shadow:
-        inset 0 4px 6px rgba(255,255,255,0.25),
-        inset 0 -6px 12px rgba(180,0,60,0.25),
-        0 10px 18px rgba(0,0,0,0.2),
-        0 2px 6px rgba(255,255,255,0.08);
-      filter: drop-shadow(0 2px 4px rgba(255,255,255,0.1));
+        /* Внутреннее свечение */
+        inset 0 8px 12px rgba(255,255,255,0.35),
+        inset 0 -8px 16px rgba(150,20,60,0.3),
+        inset 4px 0 8px rgba(255,255,255,0.2),
+        inset -4px 0 8px rgba(255,255,255,0.15),
+        /* Внешняя тень */
+        0 12px 24px rgba(0,0,0,0.3),
+        0 4px 8px rgba(0,0,0,0.2),
+        /* Контурное свечение */
+        0 0 2px rgba(255,200,220,0.4);
+      filter: drop-shadow(0 3px 6px rgba(255,255,255,0.15));
       transition: transform 0.3s ease;
+      /* Добавляем лёгкую неровность края */
+      clip-path: ellipse(50% 50% at 50% 50%);
     }
 
     .petal.outer {
-      width: 70px;
-      height: 110px;
-      border-radius: 50% 50% 40% 40% / 35% 35% 65% 65%;
+      width: 75px;
+      height: 115px;
+      border-radius: 55% 55% 45% 45% / 40% 40% 60% 60%;
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(255,255,255,0.65) 0%, transparent 18%),
+        linear-gradient(180deg, 
+          #fff5f8 0%, 
+          #ffe5ec 10%, 
+          #ffc5d5 22%, 
+          #ff95b8 40%, 
+          #f54580 65%, 
+          #b51845 90%, 
+          #750825 100%),
+        repeating-linear-gradient(90deg,
+          transparent 0px,
+          rgba(160,25,60,0.06) 2px,
+          transparent 4px,
+          transparent 9px);
+      box-shadow:
+        inset 0 10px 15px rgba(255,255,255,0.4),
+        inset 0 -10px 20px rgba(140,15,50,0.35),
+        inset 5px 0 10px rgba(255,255,255,0.25),
+        inset -5px 0 10px rgba(255,255,255,0.18),
+        0 15px 30px rgba(0,0,0,0.35),
+        0 5px 10px rgba(0,0,0,0.25),
+        0 0 3px rgba(255,210,230,0.5);
     }
 
     .petal.mid {
-      width: 60px;
-      height: 95px;
-      border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
+      width: 65px;
+      height: 100px;
+      border-radius: 52% 52% 48% 48% / 38% 38% 62% 62%;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255,255,255,0.7) 0%, transparent 22%),
+        linear-gradient(180deg, 
+          #fff8fb 0%, 
+          #ffe8f0 12%, 
+          #ffc8d8 25%, 
+          #ff98bc 45%, 
+          #f54882 68%, 
+          #b81a48 92%, 
+          #780a28 100%),
+        repeating-linear-gradient(90deg,
+          transparent 0px,
+          rgba(170,28,65,0.07) 2px,
+          transparent 4px,
+          transparent 8px);
+      box-shadow:
+        inset 0 9px 14px rgba(255,255,255,0.38),
+        inset 0 -9px 18px rgba(145,18,55,0.32),
+        inset 4px 0 9px rgba(255,255,255,0.22),
+        inset -4px 0 9px rgba(255,255,255,0.16),
+        0 13px 26px rgba(0,0,0,0.32),
+        0 4px 9px rgba(0,0,0,0.22),
+        0 0 2px rgba(255,205,225,0.45);
     }
 
     .petal.inner {
-      width: 50px;
-      height: 80px;
-      border-radius: 45% 45% 50% 50% / 30% 30% 70% 70%;
+      width: 55px;
+      height: 85px;
+      border-radius: 48% 48% 52% 52% / 35% 35% 65% 65%;
       background:
-        radial-gradient(circle at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 20%),
-        radial-gradient(circle at 50% 25%, #ffd0e2 0%, #ff90b0 40%, #f35b93 80%, #b51d57 100%);
+        radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.75) 0%, transparent 25%),
+        linear-gradient(180deg, 
+          #ffffff 0%, 
+          #ffebf2 15%, 
+          #ffcbd8 30%, 
+          #ff9bc0 50%, 
+          #f54b85 72%, 
+          #bb1d50 95%, 
+          #7b0d30 100%),
+        repeating-linear-gradient(90deg,
+          transparent 0px,
+          rgba(175,30,68,0.08) 2px,
+          transparent 4px,
+          transparent 7px);
+      box-shadow:
+        inset 0 8px 12px rgba(255,255,255,0.42),
+        inset 0 -8px 16px rgba(150,20,58,0.35),
+        inset 3px 0 7px rgba(255,255,255,0.28),
+        inset -3px 0 7px rgba(255,255,255,0.2),
+        0 11px 22px rgba(0,0,0,0.28),
+        0 3px 7px rgba(0,0,0,0.18),
+        0 0 2px rgba(255,200,220,0.5);
     }
 
-    /* Позиции лепестков */
-    .p1  { transform: translate(-50%, -50%) rotate(-72deg) translateY(-48px) rotate(-11deg); }
-    .p2  { transform: translate(-50%, -50%) rotate(-42deg) translateY(-60px) rotate(-4deg); }
-    .p3  { transform: translate(-50%, -50%) rotate(-15deg) translateY(-67px) rotate(2deg); }
-    .p4  { transform: translate(-50%, -50%) rotate(15deg)  translateY(-67px) rotate(-2deg); }
-    .p5  { transform: translate(-50%, -50%) rotate(42deg)  translateY(-60px) rotate(4deg); }
-    .p6  { transform: translate(-50%, -50%) rotate(72deg)  translateY(-48px) rotate(11deg); }
-    .p7  { transform: translate(-50%, -50%) rotate(-96deg) translateY(-18px) rotate(-15deg); }
-    .p8  { transform: translate(-50%, -50%) rotate(96deg)  translateY(-18px) rotate(15deg); }
+    /* Позиции лепестков с небольшими вариациями для естественности */
+    .p1  { transform: translate(-50%, -50%) rotate(-72deg) translateY(-48px) rotate(-11deg) scale(0.98); }
+    .p2  { transform: translate(-50%, -50%) rotate(-42deg) translateY(-60px) rotate(-4deg) scale(1.02); }
+    .p3  { transform: translate(-50%, -50%) rotate(-15deg) translateY(-67px) rotate(2deg) scale(0.99); }
+    .p4  { transform: translate(-50%, -50%) rotate(15deg)  translateY(-67px) rotate(-2deg) scale(1.01); }
+    .p5  { transform: translate(-50%, -50%) rotate(42deg)  translateY(-60px) rotate(4deg) scale(0.97); }
+    .p6  { transform: translate(-50%, -50%) rotate(72deg)  translateY(-48px) rotate(11deg) scale(1.03); }
+    .p7  { transform: translate(-50%, -50%) rotate(-96deg) translateY(-18px) rotate(-15deg) scale(0.96); }
+    .p8  { transform: translate(-50%, -50%) rotate(96deg)  translateY(-18px) rotate(15deg) scale(1.04); }
 
-    .p9  { transform: translate(-50%, -50%) rotate(-58deg) translateY(-30px) rotate(-8deg); }
-    .p10 { transform: translate(-50%, -50%) rotate(-28deg) translateY(-39px) rotate(-3deg); }
-    .p11 { transform: translate(-50%, -50%) rotate(0deg)   translateY(-43px) rotate(0deg); }
-    .p12 { transform: translate(-50%, -50%) rotate(28deg)  translateY(-39px) rotate(3deg); }
-    .p13 { transform: translate(-50%, -50%) rotate(58deg)  translateY(-30px) rotate(8deg); }
-    .p14 { transform: translate(-50%, -50%) rotate(-120deg) translateY(-6px) rotate(-10deg); }
-    .p15 { transform: translate(-50%, -50%) rotate(120deg)  translateY(-6px) rotate(10deg); }
+    .p9  { transform: translate(-50%, -50%) rotate(-58deg) translateY(-30px) rotate(-8deg) scale(0.99); }
+    .p10 { transform: translate(-50%, -50%) rotate(-28deg) translateY(-39px) rotate(-3deg) scale(1.01); }
+    .p11 { transform: translate(-50%, -50%) rotate(0deg)   translateY(-43px) rotate(0deg) scale(1.0); }
+    .p12 { transform: translate(-50%, -50%) rotate(28deg)  translateY(-39px) rotate(3deg) scale(1.02); }
+    .p13 { transform: translate(-50%, -50%) rotate(58deg)  translateY(-30px) rotate(8deg) scale(0.98); }
+    .p14 { transform: translate(-50%, -50%) rotate(-120deg) translateY(-6px) rotate(-10deg) scale(0.95); }
+    .p15 { transform: translate(-50%, -50%) rotate(120deg)  translateY(-6px) rotate(10deg) scale(1.05); }
 
-    .p16 { transform: translate(-50%, -50%) rotate(-40deg) translateY(-14px) rotate(-5deg); }
-    .p17 { transform: translate(-50%, -50%) rotate(-12deg) translateY(-20px) rotate(-2deg); }
-    .p18 { transform: translate(-50%, -50%) rotate(12deg)  translateY(-20px) rotate(2deg); }
-    .p19 { transform: translate(-50%, -50%) rotate(40deg)  translateY(-14px) rotate(5deg); }
-    .p20 { transform: translate(-50%, -50%) rotate(0deg)   translateY(-2px) rotate(0deg); }
+    .p16 { transform: translate(-50%, -50%) rotate(-40deg) translateY(-14px) rotate(-5deg) scale(1.01); }
+    .p17 { transform: translate(-50%, -50%) rotate(-12deg) translateY(-20px) rotate(-2deg) scale(0.99); }
+    .p18 { transform: translate(-50%, -50%) rotate(12deg)  translateY(-20px) rotate(2deg) scale(1.02); }
+    .p19 { transform: translate(-50%, -50%) rotate(40deg)  translateY(-14px) rotate(5deg) scale(0.98); }
+    .p20 { transform: translate(-50%, -50%) rotate(0deg)   translateY(-2px) rotate(0deg) scale(1.03); }
 
-    /* Сердцевина */
+    /* Сердцевина с более реалистичным градиентом */
     .core {
       position: absolute;
       left: 50%;
@@ -163,9 +252,15 @@
       height: 56px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle, #ffb8d2 0%, #f56a9d 60%, #b51d57 100%);
-      filter: blur(1px);
-      opacity: 0.95;
+      background: 
+        radial-gradient(circle at 35% 35%, #ffe5f0 0%, #ffc0d8 15%),
+        radial-gradient(circle, #ffd5e8 0%, #f870a5 45%, #c01848 85%, #850828 100%);
+      box-shadow:
+        inset 0 4px 8px rgba(255,255,255,0.5),
+        inset 0 -4px 8px rgba(150,15,50,0.4),
+        0 6px 12px rgba(0,0,0,0.3);
+      filter: blur(0.5px);
+      opacity: 0.98;
       z-index: 2;
     }
 
@@ -369,9 +464,6 @@
       <div class="caption">Паук Касипожка</div>
     </div>
   </div>
-
-  
-
   <script>
     function getRussianDeclension(number, one, few, many) {
       const n = Math.abs(number) % 100;
